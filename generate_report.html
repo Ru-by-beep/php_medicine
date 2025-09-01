@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Generated Printable Report</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            padding: 20px;
+            background-color: #f1f1f1;
+        }
+
+        .report-container {
+            width: 100%;  /* Ensure it fills the page */
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        h3 {
+            text-align: center;
+            color: #3498db;
+        }
+
+        /* Display data as headers or ID with a border line */
+        .data-header {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 20px 0;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db; /* Border line below the ID and data */
+        }
+
+        /* Style for individual data fields with border for label and value */
+        .data-item {
+            display: flex;
+            justify-content: space-between; /* Align label and value side by side */
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: left;
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #333;
+        }
+
+        .label {
+            width: 40%; /* Set the width for the label */
+            font-weight: bold;
+            text-align: left;
+            padding-right: 10px; /* Add space between label and value */
+            border-right: 2px solid #3498db; /* Add border between label and data */
+        }
+
+        .value {
+            width: 55%; /* Set the width for the value */
+            padding-left: 10px;
+            text-align: left;
+        }
+
+        .data-item p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+
+        .data-item strong {
+            font-weight: bold;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            font-size: 18px;
+        }
+
+        td {
+            background-color: #f9f9f9;
+            font-size: 16px;
+        }
+
+        td input {
+            width: 85%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        @media print {
+    body {
+        background-color: white;
+        margin: 0;
+        padding: 0;
+        font-size: 12px; /* mas readable */
+    }
+
+    .report-container {
+        width: 100%;
+        margin: 0;
+        padding: 10px;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse ;
+        margin-top: 10px;
+    }
+
+    th, td {
+        padding: 8px;            /* enough space */
+        text-align: center;
+        font-size: 13px;         /* medyo dako para klaro */
+    }
+
+    th {
+        background-color: #f0f0f0 !important; /* light gray header */
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    h1 {
+        font-size: 18px;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    /* Hide buttons */
+    button {
+        display: none !important;
+    }
+}
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* space between buttons */
+    margin-top: 30px;
+}
+
+.action-btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    color: white;
+}
+
+/* Add Row button style */
+.action-btn.add {
+    background-color: #2ecc71; /* green */
+}
+.action-btn.add:hover {
+    background-color: #27ae60;
+    transform: scale(1.05);
+}
+
+/* Delete Row button style */
+.action-btn.delete {
+    background-color: #e74c3c; /* red */
+}
+.action-btn.delete:hover {
+    background-color: #c0392b;
+    transform: scale(1.05);
+}
+
+/* Print Report button style */
+.action-btn.print {
+    background-color: #3498db; /* blue */
+}
+.action-btn.print:hover {
+    background-color: #2980b9;
+    transform: scale(1.05);
+}
+#head
+{
+      text-align: center;
+            color: bla;
+}
+
+
+    </style>
+</head>
+<body>
+
+    <div class="report-container">
+        <h1 id="head">BRGY.176, PHASE 10, HEALTH CENTER</h1>
+        <br>
+        <hr>
+        <h3>STOCK CARD</h3>
+
+        <!-- Display data as page headers/ID with double border for each data item -->
+        <div id="dataHeader" class="data-header">
+            <div class="data-item">
+                <div class="label"><strong>Item Description:</strong></div>
+                <div class="value" id="item-description"></div>
+            </div>
+            <div class="data-item">
+                <div class="label"><strong>Batch Number:</strong></div>
+                <div class="value" id="batch-number"></div>
+            </div>
+            <div class="data-item">
+                <div class="label"><strong>Expiry Date:</strong></div>
+                <div class="value" id="expiry-date"></div>
+            </div>
+            <div class="data-item">
+                <div class="label"><strong>Dosage Form:</strong></div>
+                <div class="value" id="dosage-form"></div>
+            </div>
+            <div class="data-item">
+                <div class="label"><strong>Dosage Strength:</strong></div>
+                <div class="value" id="dosage-strength"></div>
+            </div>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Date Delivered</th>
+                    <th>Receive Quantity</th>
+                    <th>Issue/Dispense</th>
+                    <th>Balance</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody id="reportData">
+                <!-- Data will be dynamically inserted here -->
+            </tbody>
+        </table>
+
+        <!-- Add and Delete Row Buttons -->
+        <div class="button-container">
+    <button class="action-btn add" onclick="addRow()">➕ Add Row</button>
+    <button class="action-btn delete" onclick="deleteRow()">🗑 Delete Last Row</button>
+    <button class="action-btn print" onclick="window.print()">🖨 Print Report</button>
+</div>
+    </div>
+
+    <script>
+    const reportData = JSON.parse(localStorage.getItem('reportData')) || [];
+    const tbody = document.getElementById('reportData');
+
+    if (reportData.length > 0) {
+        const firstItem = reportData[0];
+        document.getElementById('item-description').innerText = firstItem.description || "No Data Available";
+        document.getElementById('batch-number').innerText = firstItem.batch || "No Data Available";
+        document.getElementById('expiry-date').innerText = firstItem.expiry || "No Data Available";
+        document.getElementById('dosage-form').innerText = firstItem.dosage || "No Data Available";
+        document.getElementById('dosage-strength').innerText = firstItem.strength || "No Data Available";
+
+        reportData.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><input type="date" value="${row.dateDelivered}" onchange="updateData(this, 'dateDelivered', ${row.id})"></td>
+                <td><input type="number" value="${row.receiveQuantity}" oninput="computeBalance(${row.id}, this)" onchange="updateData(this, 'receiveQuantity', ${row.id})"></td>
+                <td><input type="number" value="${row.issueOrDispense}" oninput="computeBalance(${row.id}, this)" onchange="updateData(this, 'issueOrDispense', ${row.id})"></td>
+                <td><input type="number" id="balance-${row.id}" value="${row.balance}" readonly></td> <!-- ✅ readonly balance -->
+                <td><input type="text" value="${row.remarks}" onchange="updateData(this, 'remarks', ${row.id})"></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function updateData(input, field, id) {
+        const updatedValue = input.value;
+        const updatedData = JSON.parse(localStorage.getItem('reportData'));
+        const itemIndex = updatedData.findIndex(item => item.id === id);
+        if (itemIndex !== -1) {
+            updatedData[itemIndex][field] = updatedValue;
+
+            // ✅ auto compute balance when updating localStorage
+            if (field === "receiveQuantity" || field === "issueOrDispense") {
+                const receive = parseInt(updatedData[itemIndex].receiveQuantity) || 0;
+                const issue = parseInt(updatedData[itemIndex].issueOrDispense) || 0;
+                updatedData[itemIndex].balance = receive - issue;
+                document.getElementById(`balance-${id}`).value = updatedData[itemIndex].balance;
+            }
+
+            localStorage.setItem('reportData', JSON.stringify(updatedData));
+        }
+    }
+
+    // ✅ Function to auto compute while typing
+    function computeBalance(id, input) {
+        const updatedData = JSON.parse(localStorage.getItem('reportData'));
+        const itemIndex = updatedData.findIndex(item => item.id === id);
+        if (itemIndex !== -1) {
+            const receive = parseInt(document.querySelectorAll("tbody tr")[itemIndex].children[1].children[0].value) || 0;
+            const issue = parseInt(document.querySelectorAll("tbody tr")[itemIndex].children[2].children[0].value) || 0;
+            const balance = receive - issue;
+            document.getElementById(`balance-${id}`).value = balance;
+        }
+    }
+
+    function addRow() {
+        const newRow = {
+            id: reportData.length + 1,
+            dateDelivered: '',
+            receiveQuantity: '',
+            issueOrDispense: '',
+            balance: 0, // ✅ default balance
+            remarks: ''
+        };
+        reportData.push(newRow);
+        localStorage.setItem('reportData', JSON.stringify(reportData));
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><input type="date" value="${newRow.dateDelivered}" onchange="updateData(this, 'dateDelivered', ${newRow.id})"></td>
+            <td><input type="number" value="${newRow.receiveQuantity}" oninput="computeBalance(${newRow.id}, this)" onchange="updateData(this, 'receiveQuantity', ${newRow.id})"></td>
+            <td><input type="number" value="${newRow.issueOrDispense}" oninput="computeBalance(${newRow.id}, this)" onchange="updateData(this, 'issueOrDispense', ${newRow.id})"></td>
+            <td><input type="number" id="balance-${newRow.id}" value="${newRow.balance}" readonly></td> <!-- ✅ readonly balance -->
+            <td><input type="text" value="${newRow.remarks}" onchange="updateData(this, 'remarks', ${newRow.id})"></td>
+        `;
+        tbody.appendChild(tr);
+    }
+
+    function deleteRow() {
+        if (reportData.length > 0) {
+            reportData.pop();
+            localStorage.setItem('reportData', JSON.stringify(reportData));
+            tbody.removeChild(tbody.lastElementChild);
+        }
+    }
+</script>
+
+
+</body>
+</html>
